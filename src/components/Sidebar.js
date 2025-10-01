@@ -72,7 +72,7 @@ class Sidebar extends React.Component {
         types: "city",
       },
       headers: {
-        "X-RapidAPI-Key": "8fb9974c4emsh6b6a3616f60d838p136c61jsnfbab55a25780",
+        "X-RapidAPI-Key": process.env.REACT_APP_SEARCH_CITY_API,
         "X-RapidAPI-Host": "wft-geo-db.p.rapidapi.com",
       },
     };
