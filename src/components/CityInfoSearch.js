@@ -41,7 +41,7 @@ class CityInfoSearch extends React.Component {
   addCityImg = async (city) => {
     try {
       const resImg = await axios.get(
-        `https://api.unsplash.com/search/photos?query=${city}&client_id=R2KYxZkFZcgHLBDwjMxm9bJyEfWz1awsF7yTzTv7HYo`
+        `https://api.unsplash.com/search/photos?query=${city}&client_id=${process.env.REACT_APP_CITY_IMG_API}`
       );
       return await resImg.data.results[0].urls.raw;
     } catch (err) {

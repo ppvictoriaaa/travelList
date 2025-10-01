@@ -49,9 +49,9 @@ class TripDetails extends React.Component {
               <iframe
                 style={{ borderRadius: "15px" }}
                 title="destination map"
-                src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBXYooGMy4UVD0S-pM9Ks-mV9iwgeVHiAk&q=${encodeURIComponent(
-                  trip.destination + ", city"
-                )}`}
+                src={`https://www.google.com/maps/embed/v1/place?key=${
+                  process.env.REACT_APP_MAP_API
+                }&q=${encodeURIComponent(trip.destination + ", city")}`}
                 width="100%"
                 height="100%"
                 allowFullScreen=""
@@ -87,7 +87,7 @@ class TripDetails extends React.Component {
     this.setState({ loading: true });
     try {
       const res = await axios.get(
-        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=2f6eda8a8af558ce4ff7adf8d766b986`
+        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${process.env.REACT_APP_WEATHER_API}`
       );
       console.log(res.data);
       this.setState({ isWeather: !this.state.isWeather });
