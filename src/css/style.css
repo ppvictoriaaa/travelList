@@ -1,0 +1,392 @@
+@import url("https://fonts.googleapis.com/css2?family=Cossette+Titre:wght@400;700&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Open+Sans&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+button:hover {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  width: 100%;
+  height: 100%;
+}
+
+.main_container {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* перша колонка широка, друга вузька */
+  grid-template-rows: auto 1fr; /* перший ряд для хедера, другий — для контенту */
+  gap: 20px;
+}
+
+.header {
+  position: relative;
+  background-color: rgb(71, 71, 152);
+  width: 100%;
+  height: 80px;
+  font-size: 38px;
+  font-weight: 600;
+  display: flex;
+  align-items: center; /* вертикальне центрування */
+  justify-content: center; /* горизонтальне центрування тексту */
+  color: #fff;
+  grid-column: 1 / 3;
+  padding-bottom: 5px;
+}
+
+.sidebar {
+  grid-column: 2;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+.sidebar input {
+  margin-left: 8px;
+  margin-top: 8px;
+  width: calc(100% - 16px);
+  height: fit-content;
+  font-size: 16px;
+  padding: 5px;
+  border: 1px solid rgb(51, 51, 109);
+  border-radius: 5px;
+}
+
+.city_info {
+  border: 3px solid rgb(71, 71, 152);
+  border-radius: 5px;
+  margin: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.city_info:hover {
+  opacity: 0.3;
+  transform: scale(0.95);
+}
+
+.cards_container {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 15px;
+  justify-content: flex-start;
+  margin-left: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  flex: 0 1 250px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.card-image {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+  /* margin: 15px 0 15px 0; */
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 5px;
+}
+
+/* h3 {
+  font-size: 28px;
+} */
+p {
+  font-size: 18px;
+}
+
+.card_details_content p {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+a {
+  font-size: 16px;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a.btn-back {
+  text-decoration: none;
+}
+
+.add-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px dashed rgb(150, 150, 200);
+  border-radius: 12px;
+  cursor: pointer;
+  /* margin: 15px; */
+}
+
+.add-card:hover {
+  background-color: rgba(71, 71, 152, 0.05);
+  border-color: rgb(71, 71, 152);
+}
+
+.add-btn {
+  background: none;
+  border: none;
+  font-size: 26px;
+  font-weight: bold;
+  color: rgb(71, 71, 152);
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  color: rgb(55, 55, 120);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-window {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 50%;
+  height: 70%;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-between;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  padding-left: 30px;
+  width: 100%;
+  height: auto;
+  gap: 15px;
+  font-family: "Open Sans", sans-serif;
+}
+
+form button {
+  height: 10%;
+  font-size: 24px;
+  background-color: #6f75cd;
+  color: white;
+  border: none;
+  border-radius: 7px;
+}
+
+textarea {
+  height: 30%;
+  width: 100%;
+  font-family: "Open Sans", sans-serif;
+}
+
+.modal-window input {
+  height: 20%;
+  width: 100%;
+  font-family: "Open Sans", sans-serif;
+}
+
+.close-btn {
+  cursor: pointer;
+  color: black;
+  font-size: 30px;
+}
+
+.file-upload input[type="file"] {
+  display: none;
+}
+
+.file-upload label {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #6f75cd;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  font-family: "Open Sans", sans-serif;
+}
+
+.file-upload label:hover {
+  opacity: 0.7;
+}
+
+.file-name {
+  margin-bottom: 10px;
+  font-family: "Open Sans", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a:not(.card-linkTo, .btn-back):hover {
+  text-decoration: underline;
+  color: rgb(61, 40, 182);
+}
+
+a.card-linkTo:hover {
+  opacity: 0.9;
+}
+
+.card_content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  width: 50%;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid black;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin-top: 15px;
+  margin-left: 20px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.weather_icon {
+  height: 80px;
+  width: 80px;
+  background-color: black;
+  display: block;
+  margin: 0 auto;
+}
+
+.card_details {
+  width: 100vw; /* уся ширина екрану */
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1;
+}
+
+.card_details_content,
+.weather_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* background-color: black; */
+  /* opacity: 0.5; */
+  color: wheat;
+  padding: 20px;
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  gap: 20px;
+}
+
+h3 {
+  font-size: 28px;
+  padding-bottom: 20px;
+  padding-top: 30px;
+}
+
+.weather-main {
+  width: 50%;
+  text-align: center;
+  background-color: black;
+  opacity: 0.6;
+  border-radius: 8px;
+  padding-bottom: 50px;
+  padding-top: 25px;
+}
+
+.weather-main p {
+  padding: 10px;
+}
+
+.edit-btn {
+  float: right;
+}
+
+.buttons_container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  /* margin: 10px 50px 10px 50px; */
+}
+
+.btn-back {
+  bottom: 20px;
+  left: 20px;
+  z-index: 10;
+  padding: 10px;
+  font-size: 16px;
+  background-color: #efecec;
+  color: rgb(12, 12, 11);
+  border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  width: 20%;
+  text-align: center;
+  align-content: center;
+  opacity: 0.8;
+}
+
+.btn-back:hover {
+  opacity: 0.5;
+  text-decoration: none;
+}
